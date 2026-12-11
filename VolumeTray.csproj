@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows-SDK-Version im TFM wird für die Windows-Mediensteuerung (Windows.Media.Control) benötigt -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>VolumeTray</RootNamespace>
+    <AssemblyName>VolumeTray</AssemblyName>
+    <ApplicationIcon>Assets\VolumeTray.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+
+    <Product>VolumeTray</Product>
+    <Description>Systemlautstärke per globaler Tastenkombination steuern</Description>
+    <Version>1.0.0</Version>
+    <NeutralLanguage>de-DE</NeutralLanguage>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+
+    <!-- Kein Trimming / NativeAOT im ersten Release -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishAot>false</PublishAot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- NAudio.Wasapi: Windows Core Audio (IMMDeviceEnumerator, IAudioEndpointVolume). Lizenz: MIT -->
+    <PackageReference Include="NAudio.Wasapi" Version="3.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\VolumeTray.ico" LogicalName="VolumeTray.Assets.VolumeTray.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Standard-Einstellungen neben die EXE legen (nicht in die Single-File-EXE einbetten) -->
+    <None Update="settings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Testprojekt liegt im Unterordner und wird separat gebaut -->
+    <Compile Remove="tests\**" />
+    <EmbeddedResource Remove="tests\**" />
+    <None Remove="tests\**" />
+    <None Remove="publish\**" />
+    <Compile Remove="publish\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VolumeTray.Tests" />
+  </ItemGroup>
+
+</Project>

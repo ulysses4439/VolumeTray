@@ -1,0 +1,7 @@
+{
+  "VolumeUpHotkey": "Alt+PageUp",
+  "VolumeDownHotkey": "Alt+PageDown",
+  "StepPercent": 5,
+  "MuteHotkey": "Alt+End",
+  "PlayPauseHotkey": "Alt+Pause"
+}

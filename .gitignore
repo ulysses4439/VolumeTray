@@ -1,0 +1,17 @@
+# Build-Ausgaben
+bin/
+obj/
+publish/
+artifacts/
+
+# Testergebnisse
+TestResults/
+*.trx
+
+# Lokale IDE-Artefakte
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.rsuser
